@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="{{ ('/jobs/' ~ job.id ~ '/update') if job else '/jobs/create' }}" class="bg-white p-4 rounded-xl shadow space-y-4">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div><label class="block text-sm font-medium">Customer Name</label><input name="customer_name" value="{{ job.customer_name if job else '' }}" class="border p-2 rounded w-full"/></div>
+    <div><label class="block text-sm font-medium">Customer Phone</label><input name="customer_phone" value="{{ job.customer_phone if job else '' }}" class="border p-2 rounded w-full"/></div>
+    <div><label class="block text-sm font-medium">Status</label><select name="status" class="border p-2 rounded w-full">{% for s in ["Assigned","Completed","Cancelled"] %}<option value="{{ s }}" {% if job and job.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div><label class="block text-sm font-medium">Pickup Address</label><input name="pickup_address" value="{{ job.pickup_address if job else '' }}" required class="border p-2 rounded w-full"/></div>
+    <div><label class="block text-sm font-medium">Dropoff Address</label><input name="dropoff_address" value="{{ job.dropoff_address if job else '' }}" required class="border p-2 rounded w-full"/></div>
+    <div><label class="block text-sm font-medium">Pickup Postcode</label><input name="pickup_postcode" value="{{ job.pickup_postcode if job else '' }}" class="border p-2 rounded w-full"/></div>
+    <div><label class="block text-sm font-medium">Dropoff Postcode</label><input name="dropoff_postcode" value="{{ job.dropoff_postcode if job else '' }}" class="border p-2 rounded w-full"/></div>
+    <div><label class="block text-sm font-medium">Driver</label><select name="driver_id" class="border p-2 rounded w-full"><option value="">Unassigned</option>{% set current = job.driver_id if job else None %}{% for d in drivers %}<option value="{{ d.id }}" {% if current and current==d.id %}selected{% endif %}>{{ d.name }} ({{ d.vehicle_reg or '-' }})</option>{% endfor %}</select><p class="text-xs text-gray-500">We’ll store the driver's name & reg on this job automatically.</p></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div><label class="block text-sm font-medium">Pickup Time</label><input type="datetime-local" name="pickup_time" value="{{ job.pickup_time.strftime('%Y-%m-%dT%H:%M') if job and job.pickup_time else '' }}" class="border p-2 rounded w-full"/></div>
+    <div><label class="block text-sm font-medium">End Time</label><input type="datetime-local" name="end_time" value="{{ job.end_time.strftime('%Y-%m-%dT%H:%M') if job and job.end_time else '' }}" class="border p-2 rounded w-full"/><p class="text-xs text-gray-500">If set, the job auto-marks <b>Completed</b> once this time passes (unless Cancelled).</p></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div><label class="block text-sm font-medium">Price (GBP)</label><input type="number" step="0.01" name="price_gbp" value="{{ job.price_gbp if job else '' }}" class="border p-2 rounded w-full"/></div>
+    <div><label class="block text-sm font-medium">Payment Method</label><select name="payment_method" class="border p-2 rounded w-full">{% set pm = job.payment_method if job else '' %}{% for opt in ["Cash","Card","Bank transfer"] %}<option value="{{ opt }}" {% if pm==opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}</select></div>
+  </div>
+  <div><label class="block text-sm font-medium">Notes</label><textarea name="notes" class="border p-2 rounded w-full" rows="3">{{ job.notes if job else '' }}</textarea></div>
+  <div class="flex gap-2"><button class="px-4 py-2 bg-blue-600 text-white rounded">Save</button><a href="/" class="px-4 py-2 bg-gray-200 rounded">Cancel</a></div>
+<div class="mt-2 flex items-center gap-3"><label class="flex items-center gap-2"><input type="checkbox" name="repeat_weekly" value="1"> Repeat weekly</label><input type="number" min="1" max="52" value="4" name="repeat_weeks" class="border rounded px-2 py-1 w-24" title="How many weeks"><span class="text-sm text-gray-500">Creates extra copies for the next N weeks.</span></div></form>
+{% endblock %}

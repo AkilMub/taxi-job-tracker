@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-6">
+  <h2 class="text-2xl font-bold mb-4">Job Sheet #{{ job.id }}</h2>
+  <div class="grid md:grid-cols-2 gap-4">
+    <div><div class="text-sm text-gray-500">Customer</div><div class="font-semibold">{{ job.customer_name }}</div></div>
+    <div><div class="text-sm text-gray-500">Phone</div><div>{{ job.customer_phone }}</div></div>
+    <div><div class="text-sm text-gray-500">Pickup</div><div>{{ job.pickup_address }} {{ job.pickup_postcode }}</div></div>
+    <div><div class="text-sm text-gray-500">Dropoff</div><div>{{ job.dropoff_address }} {{ job.dropoff_postcode }}</div></div>
+    <div><div class="text-sm text-gray-500">Pickup Time</div><div>{{ job.pickup_time | uk_date }}</div></div>
+    <div><div class="text-sm text-gray-500">End Time</div><div>{{ job.end_time | uk_date }}</div></div>
+    <div><div class="text-sm text-gray-500">Driver</div><div>{{ job.driver_name }} ({{ job.vehicle_reg }})</div></div>
+    <div><div class="text-sm text-gray-500">Payment</div><div>{{ job.payment_method }}</div></div>
+    <div><div class="text-sm text-gray-500">Price</div><div>£{{ "%.2f"|format(job.price or 0) }}</div></div>
+  </div>
+  <div class="mt-4"><div class="text-sm text-gray-500">Notes</div><div class="whitespace-pre-wrap">{{ job.notes }}</div></div>
+  <div class="mt-6 flex gap-2">
+    <a href="/jobs/{{ job.id }}/pdf" class="px-4 py-2 bg-blue-600 text-white rounded">Download PDF</a>
+    <button onclick="window.print()" class="px-4 py-2 bg-gray-200 rounded">Print</button>
+  </div>
+</div>
+{% endblock %}

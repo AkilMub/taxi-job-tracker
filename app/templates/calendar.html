@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-3 rounded-xl shadow">
+  <div class="flex items-center justify-between mb-3">
+    <h2 class="text-lg font-semibold">Calendar</h2>
+    <a href="/calendar/events/new" class="px-3 py-2 bg-blue-600 text-white rounded">Add Calendar Item</a>
+  </div>
+  <div id="calendar" class="bg-white rounded" style="min-height: 720px;"></div>
+</div>
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.14/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.14/index.global.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var el = document.getElementById('calendar');
+  var cal = new FullCalendar.Calendar(el, { locale: 'en-gb', timeZone: 'local',
+    initialView: 'timeGridWeek',
+    nowIndicator: true,
+    height: 'auto',
+    headerToolbar: { left: 'prev,next today', center: 'title', right: 'timeGridDay,timeGridWeek,dayGridMonth,listWeek' },
+    slotMinTime: '06:00:00',
+    slotMaxTime: '24:00:00',
+    events: '/events.json',
+    eventClick: function(info){ if(info.event.url){ info.jsEvent.preventDefault(); window.location.href = info.event.url; } }
+  });
+  cal.render();
+});
+</script>
+{% endblock %}

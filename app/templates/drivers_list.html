@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-xl shadow overflow-hidden">
+  <table class="min-w-full divide-y divide-gray-200 text-sm">
+    <thead class="bg-blue-100">
+      <tr>
+        <th class="px-3 py-2 text-left">Name</th>
+        <th class="px-3 py-2 text-left">Phone</th>
+        <th class="px-3 py-2 text-left">Vehicle</th>
+        <th class="px-3 py-2 text-left">Notes</th>
+        <th class="px-3 py-2"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      {% for d in drivers %}
+      <tr class="hover:bg-blue-50/40">
+        <td class="px-3 py-2">{{ d.name }}</td>
+        <td class="px-3 py-2">{{ d.phone or '-' }}</td>
+        <td class="px-3 py-2">{{ d.vehicle_reg or '-' }}</td>
+        <td class="px-3 py-2 text-gray-700">{{ d.notes or '-' }}</td>
+        <td class="px-3 py-2 text-right">
+          <a href="/drivers/{{ d.id }}/edit" class="text-blue-700 hover:underline">Edit</a>
+          <form action="/drivers/{{ d.id }}/delete" method="post" class="inline" onsubmit="return confirm('Delete driver?')"><button class="text-red-600 ml-2">Delete</button></form>
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="5" class="px-3 py-6 text-center text-gray-500">No drivers yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="mt-4"><a href="/drivers/new" class="px-4 py-2 bg-blue-600 text-white rounded">Add Driver</a></div>
+{% endblock %}

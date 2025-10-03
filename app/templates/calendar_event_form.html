@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="{{ ('/calendar/events/' ~ ev.id ~ '/update') if ev else '/calendar/events/create' }}" class="bg-white p-4 rounded-xl shadow grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="md:col-span-2"><label class="block text-sm font-medium">Title</label><input name="title" value="{{ ev.title if ev else '' }}" required class="border p-2 rounded w-full"/></div>
+  <div><label class="block text-sm font-medium">Start Time</label><input type="datetime-local" name="start_time" value="{{ ev.start_time.strftime('%Y-%m-%dT%H:%M') if ev else '' }}" required class="border p-2 rounded w-full"/></div>
+  <div><label class="block text-sm font-medium">End Time</label><input type="datetime-local" name="end_time" value="{{ ev.end_time.strftime('%Y-%m-%dT%H:%M') if ev and ev.end_time else '' }}" class="border p-2 rounded w-full"/></div>
+  <div class="md:col-span-2"><label class="block text-sm font-medium">Notes</label><textarea name="notes" class="border p-2 rounded w-full" rows="3">{{ ev.notes if ev else '' }}</textarea></div>
+  <div class="md:col-span-2 flex gap-2"><button class="px-4 py-2 bg-blue-600 text-white rounded">Save</button><a href="/calendar" class="px-4 py-2 bg-gray-200 rounded">Cancel</a>{% if ev %}<form action="/calendar/events/{{ ev.id }}/delete" method="post" onsubmit="return confirm('Delete this event?')"><button class="px-4 py-2 bg-red-600 text-white rounded">Delete</button></form>{% endif %}</div>
+</form>
+{% endblock %}

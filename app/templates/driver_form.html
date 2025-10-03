@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="{{ ('/drivers/' ~ driver.id ~ '/update') if driver else '/drivers/create' }}" class="bg-white p-4 rounded-xl shadow grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div><label class="block text-sm font-medium">Name</label><input name="name" value="{{ driver.name if driver else '' }}" required class="border p-2 rounded w-full"/></div>
+  <div><label class="block text-sm font-medium">Phone</label><input name="phone" value="{{ driver.phone if driver else '' }}" class="border p-2 rounded w-full"/></div>
+  <div><label class="block text-sm font-medium">Vehicle Reg</label><input name="vehicle_reg" value="{{ driver.vehicle_reg if driver else '' }}" class="border p-2 rounded w-full"/></div>
+  <div class="md:col-span-2"><label class="block text-sm font-medium">Notes</label><textarea name="notes" class="border p-2 rounded w-full" rows="3">{{ driver.notes if driver else '' }}</textarea></div>
+  <div class="md:col-span-2 flex gap-2"><button class="px-4 py-2 bg-blue-600 text-white rounded">Save</button><a href="/drivers" class="px-4 py-2 bg-gray-200 rounded">Cancel</a></div>
+</form>
+{% endblock %}

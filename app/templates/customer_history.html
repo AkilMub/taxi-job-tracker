@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h2 class="text-xl font-bold mb-2">Customer History: {{ name }}</h2>
+  {% if jobs %}
+  <table class="w-full">
+    <thead><tr class="bg-gray-100"><th class="text-left p-2">Date</th><th class="text-left p-2">Pickup → Dropoff</th><th class="text-left p-2">Driver</th><th class="text-left p-2">Price</th><th class="text-left p-2">Status</th></tr></thead>
+    <tbody>
+    {% for j in jobs %}
+      <tr class="border-t"><td class="p-2">{{ j.pickup_time | uk_date }}</td><td class="p-2">{{ j.pickup_address }} → {{ j.dropoff_address }}</td><td class="p-2">{{ j.driver_name }}</td><td class="p-2">£{{ "%.2f"|format(j.price or 0) }}</td><td class="p-2">{{ j.status }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div>No past jobs for this customer.</div>
+  {% endif %}
+</div>
+{% endblock %}
